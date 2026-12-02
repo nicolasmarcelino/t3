@@ -1,6 +1,6 @@
 # Marco 4
 
-## Solução
+## Introdução à solução
 A solução foi implementada em Java e pode ser acessada pela pasta /src na raíz do repositório.
 
 ```
@@ -67,5 +67,21 @@ private void relax(Edge e, int v) {
             && "train".equals(edgeTo[w].getType())) {
             edgeTo[w] = e;   // empate: estrada substitui trem em edgeTo[]
         }
+    }
+```
+
+# Solução aplicada
+
+Na classe `Main`, após a execução do Dijkstra, o vetor `edgeTo[]` é percorrido para contar as cidades cuja aresta registrada é uma rota de trem. Cada uma dessas cidades depende de uma rota para manter sua distância mínima até a capital, então a contagem corresponde ao número de rotas que precisam ser mantidas. Sendo `k` o número total de rotas de trem, lido na primeira linha da entrada, a resposta é `k - mantidos`.
+
+Como o método `relax` já garante que `edgeTo[]` registra uma estrada sempre que ela empata com um trem, nenhuma verificação adicional é necessária nessa etapa. A contagem percorre cada vértice uma vez, com custo O(V).
+
+```java
+int mantidos = 0;
+        for (int v = 1; v < G.V(); v++)
+            if (sp.edgeTo(v) != null && "train".equals(sp.edgeTo(v).getType()))
+                mantidos++;
+
+        System.out.println(k - mantidos);
     }
 ```
